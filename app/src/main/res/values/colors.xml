@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0B0D12</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="muted">#AAB2C5</color>
+    <color name="deepseek_primary">#4F8CFF</color>
+    <color name="groq_primary">#F97316</color>
+    <color name="gpt_primary">#10A37F</color>
+    <color name="claude_primary">#D97757</color>
+    <color name="gemini_primary">#7C8CFF</color>
+    <color name="grok_primary">#E5E7EB</color>
+    <color name="mistral_primary">#FFB000</color>
+    <color name="openrouter_primary">#8B5CF6</color>
+    <color name="terminal_primary">#22C55E</color>
+    <color name="neon_primary">#22D3EE</color>
+    <color name="glass_primary">#93C5FD</color>
+    <color name="cosmos_primary">#C084FC</color>
+    <color name="custom_primary">#38BDF8</color>
+</resources>
