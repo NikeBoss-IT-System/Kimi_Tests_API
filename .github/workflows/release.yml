@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -21,7 +22,7 @@ jobs:
         with:
           gradle-version: 8.10.2
 
-      - name: Build APK
+      - name: Build installable release APK
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -29,8 +30,9 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -e
+
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "Signing secrets found: build signed release"
+            echo "Use provided release keystore"
             mkdir -p app
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
 
@@ -40,8 +42,8 @@ jobs:
               -PaiKeyShell.keyAlias="$KEY_ALIAS" \
               -PaiKeyShell.keyPassword="$KEY_PASSWORD"
           else
-            echo "No signing secrets: build debug fallback"
-            gradle :app:assembleDebug
+            echo "No keystore secrets: build release signed with debug key"
+            gradle :app:assembleRelease
           fi
 
       - name: Collect APK
@@ -49,12 +51,14 @@ jobs:
           set -e
           mkdir -p dist
 
-          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
-            cp app/build/outputs/apk/release/app-release.apk "dist/ai-key-shell.apk"
-          else
-            cp app/build/outputs/apk/debug/app-debug.apk "dist/ai-key-shell.apk"
+          APK_PATH="$(find app/build/outputs/apk -type f -name '*.apk' | head -n 1)"
+          if [ -z "$APK_PATH" ]; then
+            echo "APK not found"
+            find app/build/outputs -type f || true
+            exit 1
           fi
 
+          cp "$APK_PATH" dist/ai-key-shell.apk
           sha256sum dist/ai-key-shell.apk > dist/ai-key-shell.apk.sha256
 
       - uses: actions/upload-artifact@v4
