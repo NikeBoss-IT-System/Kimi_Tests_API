@@ -7,6 +7,7 @@ val aiStoreFile = providers.gradleProperty("aiKeyShell.storeFile").orNull
 val aiStorePassword = providers.gradleProperty("aiKeyShell.storePassword").orNull
 val aiKeyAlias = providers.gradleProperty("aiKeyShell.keyAlias").orNull
 val aiKeyPassword = providers.gradleProperty("aiKeyShell.keyPassword").orNull
+val hasReleaseKeystore = !aiStoreFile.isNullOrBlank()
 
 android {
     namespace = "dev.bloger.aikeyshell"
@@ -21,8 +22,8 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            if (!aiStoreFile.isNullOrBlank()) {
+        if (hasReleaseKeystore) {
+            create("release") {
                 storeFile = file(aiStoreFile)
                 storePassword = aiStorePassword
                 keyAlias = aiKeyAlias
@@ -36,6 +37,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
+
         release {
             isMinifyEnabled = false
             isShrinkResources = false
@@ -43,8 +45,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (!aiStoreFile.isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("release")
+
+            // Главное: без твоего keystore release подписывается debug-ключом,
+            // поэтому APK сразу ставится на телефон.
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
             }
         }
     }
