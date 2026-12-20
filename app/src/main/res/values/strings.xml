@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Key Shell</string>
+    <string name="paste_key">Вставь API-ключ</string>
+    <string name="endpoint_optional">Endpoint/подсказка необязательно</string>
+    <string name="save_and_restart">Сохранить и перезапустить</string>
+    <string name="key_hint">sk-..., gsk_..., hf_..., AIza..., xai-...</string>
+    <string name="shell_ready">Собранная оболочка активна</string>
+    <string name="choose_style">Стиль</string>
+    <string name="apply">Применить</string>
+    <string name="reset_key">Сбросить ключ</string>
+    <string name="bad_key">Ключ слишком короткий</string>
+    <string name="custom_hint">Неизвестный API: выбери стиль или custom — акцент создастся из ключа.</string>
+</resources>
