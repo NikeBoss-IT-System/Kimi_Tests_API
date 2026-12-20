@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AiKeyShell" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/custom_primary</item>
+        <item name="colorSecondary">@color/neon_primary</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+    </style>
+
+    <style name="Theme.AiKeyShell.Deepseek" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/deepseek_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Groq" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/groq_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Gpt" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/gpt_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Claude" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/claude_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Gemini" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/gemini_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Grok" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/grok_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Mistral" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/mistral_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.OpenRouter" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/openrouter_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Terminal" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/terminal_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Neon" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/neon_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Glass" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/glass_primary</item>
+    </style>
+    <style name="Theme.AiKeyShell.Cosmos" parent="Theme.AiKeyShell">
+        <item name="colorPrimary">@color/cosmos_primary</item>
+    </style>
+</resources>
