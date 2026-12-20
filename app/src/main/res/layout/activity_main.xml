@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:id="@+id/setupPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/panel"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/paste_key"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/keyInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/panel"
+                android:hint="@string/key_hint"
+                android:importantForAutofill="no"
+                android:inputType="textVisiblePassword"
+                android:padding="14dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/muted" />
+
+            <EditText
+                android:id="@+id/endpointInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/panel"
+                android:hint="@string/endpoint_optional"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:padding="14dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/muted" />
+
+            <TextView
+                android:id="@+id/providerGuess"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/custom_hint"
+                android:textColor="@color/muted" />
+
+            <Button
+                android:id="@+id/saveKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/save_and_restart" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/shellPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/panel"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:id="@+id/animatedRing"
+                android:layout_width="168dp"
+                android:layout_height="168dp"
+                android:background="@drawable/ring">
+
+                <View
+                    android:id="@+id/statusDot"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/dot" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/brandTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:text="@string/shell_ready"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/custom_hint"
+                android:textColor="@color/muted" />
+
+            <Spinner
+                android:id="@+id/stylePicker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/panel"
+                android:minHeight="48dp" />
+
+            <Button
+                android:id="@+id/applyStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/apply" />
+
+            <Button
+                android:id="@+id/resetKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/reset_key" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
