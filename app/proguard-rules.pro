@@ -1,0 +1,2 @@
+-dontwarn androidx.security.**
+-keepclassmembers class * { @androidx.annotation.Keep *; }
